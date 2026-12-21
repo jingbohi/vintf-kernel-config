@@ -4,6 +4,14 @@
 
 纯 Zygisk 模块：在内存中重定向 `libvintf.so` 对框架兼容性矩阵的读取，将 `CONFIG_SYSVIPC` 与 `CONFIG_IP6_NF_NAT` 的内核要求由 `n` 改为 `y`。不再通过 magic mount 覆盖 `/system/etc/vintf/**`，因此不会在 `/proc/*/mountinfo` 中留下模块挂载点。
 
+## 用途与关联项目
+
+本模块为 [jingbohi/mi10s-droidspaces-kernel](https://github.com/jingbohi/mi10s-droidspaces-kernel)（Xiaomi Mi 10S / `thyme` 的 Droidspaces 内核构建项目）配套开发：
+
+- 当该项目以 `enable_sysvipc_ipv6nat=1` 构建内核（打开 `SYSVIPC` 与 IPv6 NAT）时，需要安装本模块来消除 Android 13 开机 FCM 校验弹窗。
+- 需配合 ReZygisk 等 Zygisk 实现使用；`v2.0` 起为纯 Zygisk 内存重定向，取代旧版 magic mount 方案。
+- 同一套 Mi 10S 环境中使用的另一个配套模块是 [Treat Wheel Zygisk（修补版 fork）](https://github.com/jingbohi/Treat-Wheel-Zygisk)，用于 Zygisk 隐藏并修复了 zygote 重启后的 mountinfo 缓存崩溃。
+
 ## 功能
 
 - 支持 `arm64-v8a` 与 `armeabi-v7a` 双架构。
