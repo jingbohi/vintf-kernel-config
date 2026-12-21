@@ -1,0 +1,6 @@
+id=vintf-kernel-config
+name=VINTF Kernel Config (SYSVIPC + IPv6 NAT)
+version=v2.0
+versionCode=4
+author=jingbohi
+description=Zygisk module: redirects libvintf compatibility_matrix reads in memory (CONFIG_SYSVIPC / CONFIG_IP6_NF_NAT n->y). No system mount payload.
